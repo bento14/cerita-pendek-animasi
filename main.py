@@ -8,7 +8,14 @@ scissors and keeps them in glass jars - until her own shadow disappears.
 
 import os
 
-STORY = "Setiap senja, Mbok Lastri memotong bayangan dari dinding gang dengan gunting perak dan menyimpannya dalam botol kaca. Bayangan tukang bakso yang pindah ke kota. Bayangan anak-anak yang telah pergi. Botol-botol itu berjejer di rak kayu, bergetar pelan tiap kali seseorang merindukan rumah.\n\nSuatu malam, bayangannya sendiri hilang. Tak ada di lantai, tak ada di dinding. Mbok Lastri mengikuti jejak cahaya: kunang-kunang di tepi sungai.\n\nDi bawah pohon beringin, berdiri bayangan lelaki tua memegang payung, menunggu, seperti dulu, setiap kali hujan turun.\n\n'Pak Darma,' bisiknya.\n\nBayangan itu menoleh dan tersenyum. Mbok Lastri membuka botol terakhir—bayangan suaminya yang ia simpan dua puluh tahun—dan melepaskannya. Bayangan itu melayang, menyatu dengan lelaki di tepi sungai, lalu keduanya naik ke langit dan menjadi bintang-bintang baru.\n\nSejak malam itu, Mbok Lastri tak lagi memotong bayangan. Ia duduk di beranda, menonton bintang, dan untuk pertama kalinya, tak takut gelap."
+PARAGRAPHS = (
+    "Setiap senja, Mbok Lastri memotong bayangan dari dinding gang dengan gunting perak dan menyimpannya dalam botol kaca. Bayangan tukang bakso yang pindah ke kota. Bayangan anak-anak yang telah pergi. Botol-botol itu berjejer di rak kayu, bergetar pelan tiap kali seseorang merindukan rumah.",
+    "Suatu malam, bayangannya sendiri hilang. Tak ada di lantai, tak ada di dinding. Mbok Lastri mengikuti jejak cahaya: kunang-kunang di tepi sungai.",
+    "Di bawah pohon beringin, berdiri bayangan lelaki tua memegang payung, menunggu, seperti dulu, setiap kali hujan turun.",
+    "'Pak Darma,' bisiknya.",
+    "Bayangan itu menoleh dan tersenyum. Mbok Lastri membuka botol terakhir—bayangan suaminya yang ia simpan dua puluh tahun—dan melepaskannya. Bayangan itu melayang, menyatu dengan lelaki di tepi sungai, lalu keduanya naik ke langit dan menjadi bintang-bintang baru.",
+    "Sejak malam itu, Mbok Lastri tak lagi memotong bayangan. Ia duduk di beranda, menonton bintang, dan untuk pertama kalinya, tak takut gelap.",
+)
 
 OUTPUT_DIR = "/output"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
@@ -38,8 +45,22 @@ def clear_output_dir(path):
             os.remove(entry)
 
 
+def build_story(paragraphs):
+    """Assemble the story from its paragraphs, joined by blank lines.
+
+    Each paragraph is checked to be non-empty so a stray empty entry can
+    never silently change the story text.
+    """
+    parts = []
+    for paragraph in paragraphs:
+        if not paragraph.strip():
+            raise SystemExit("story paragraph is empty")
+        parts.append(paragraph)
+    return "\n\n".join(parts)
+
+
 def main():
-    story = validate(STORY)
+    story = validate(build_story(PARAGRAPHS))
     clear_output_dir(OUTPUT_DIR)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(story)

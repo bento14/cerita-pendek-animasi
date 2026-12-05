@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Pemotong Bayangan: write the short story to /output/entry.txt.
+"""Lentera di Ujung Dermaga: write the short story to /output/entry.txt.
 
 One original short story in Indonesian, 1000 characters or fewer, about
-Mbok Lastri, an old woman who cuts shadows off the alley walls with silver
-scissors and keeps them in glass jars - until her own shadow disappears.
+Pak Harun, an old fisherman who lights a lantern at the end of the pier
+every dusk for ten years for the son who never came home from the sea -
+until a storm blows the lantern out and a light answers from the sea.
 """
 
 import os
 
 PARAGRAPHS = (
-    "Setiap senja, Mbok Lastri memotong bayangan dari dinding gang dengan gunting perak dan menyimpannya dalam botol kaca. Bayangan tukang bakso yang pindah ke kota. Bayangan anak-anak yang telah pergi. Botol-botol itu berjejer di rak kayu, bergetar pelan tiap kali seseorang merindukan rumah.",
-    "Suatu malam, bayangannya sendiri hilang. Tak ada di lantai, tak ada di dinding. Mbok Lastri mengikuti jejak cahaya: kunang-kunang di tepi sungai.",
-    "Di bawah pohon beringin, berdiri bayangan lelaki tua memegang payung, menunggu, seperti dulu, setiap kali hujan turun.",
-    "'Pak Darma,' bisiknya.",
-    "Bayangan itu menoleh dan tersenyum. Mbok Lastri membuka botol terakhir—bayangan suaminya yang ia simpan dua puluh tahun—dan melepaskannya. Bayangan itu melayang, menyatu dengan lelaki di tepi sungai, lalu keduanya naik ke langit dan menjadi bintang-bintang baru.",
-    "Sejak malam itu, Mbok Lastri tak lagi memotong bayangan. Ia duduk di beranda, menonton bintang, dan untuk pertama kalinya, tak takut gelap.",
+    "Setiap senja, Pak Harun menyalakan lentera di ujung dermaga. Sepuluh tahun, tanpa pernah absen — untuk anaknya yang tak pernah pulang dari laut.",
+    "Suatu malam badai memadamkan lentera itu. Pak Harun berlutut di kayu basah, melindungi api yang mati dengan kedua tangannya, dan menangis untuk pertama kalinya sejak hari kepergian itu.",
+    "Lalu ia melihatnya: satu titik cahaya jauh di tengah laut, berkedip-kedip, menjawab.",
+    "Cahaya itu mendekat. Perahu tua, layar robek, dan di haluan berdiri seorang lelaki yang wajahnya ia kenal meski sepuluh tahun telah mengubahnya.",
+    "'Ayah,' kata lelaki itu, turun dari perahu. 'Setiap malam aku melihat lenteramu. Laut terlalu jauh untuk kupulangi — sampai badai malam ini mendorongku pulang.'",
+    "Pak Harun memeluknya, basah kuyup dan gemetar. Di belakang mereka, lentera yang padam menyala sendiri — seolah laut akhirnya mengembalikan cahaya yang dipinjamnya sepuluh tahun.",
+    "Sejak malam itu, dua lentera menyala di ujung dermaga — satu untuk laut, satu untuk pulang.",
 )
 
 OUTPUT_DIR = "/output"
